@@ -166,15 +166,15 @@ AI 모델이 화자의 성문 프로필을 가장 풍부하고 자연스럽게 �
 1. **[CX Agent Studio 콘솔](https://ces.cloud.google.com/) 접속 및 에이전트 열기**
    - 상단에서 대상 **GCP 프로젝트(Project)** 와 **리전(Location)** 을 선택하고, 음성을 적용할 **에이전트 애플리케이션(Agent Application)** 을 클릭합니다.
 2. **에이전트 설정(⚙️ Settings) 열기**
-![alt text](settings_panel.png)
+![alt text](./assets/settings_panel.png)
    - 빌더 화면 우측 상단의 **톱니바퀴 아이콘(⚙️ Settings)** 을 클릭하여 **Agent application settings** 패널을 엽니다.
 3. **대상 언어 활성화 확인 (`Language controls`)**
    - **`Basic`** 탭 > **`Interactions`** 섹션 > **`Language controls`** 로 이동합니다.
    - **Default language(기본 언어)** 또는 **Additional languages(추가 언어)** 에 커스텀 보이스를 적용할 대상 언어(예: `Korean (ko-KR)`, `English (en-US)` 등)가 추가되어 있는지 확인합니다. (없다면 추가 후 저장합니다.)
-   ![alt text](language_controls.png)
+   ![alt text](./assets/language_controls.png)
 4. **보이스 클로닝 지원 모델 확인 (`Model`)**
    - 콘솔에서 `Custom` 보이스 기능은 보이스 클로닝을 지원하는 음성/에이전트 모델이 선택된 경우에만 활성화됩니다.
-    ![alt text](model_select.png)
+    ![alt text](./assets/model_select.png)
    - **지원 모델 목록**:
      - **Composite 모델 (권장)**: `gemini-composite-v1`, `gemini-composite-v2`
 
@@ -185,13 +185,13 @@ AI 모델이 화자의 성문 프로필을 가장 풍부하고 자연스럽게 �
 이제 콘솔 UI에서 준비한 오디오 2종을 등록하고 커스텀 보이스를 생성합니다. 전체 진행 순서는 다음과 같습니다:
 
 1. **`Create custom voice` 패널 열기**: `Settings (⚙️)` > `Basic` > `Behavior` > `Voice` 영역에서 **`Custom voices`** 버튼 또는 **대상 언어 행**을 클릭하여 보이스 생성 패널을 엽니다.
-  ![alt text](create_custom_voice.png)
+  ![alt text](./assets/create_custom_voice.png)
 2. **보이스 이름 및 오디오 2종 등록**: 보이스 식별 이름(`Name`, 예: `brand-voice-01`)을 입력하고, **`Upload file` (파일 업로드)** 또는 **`Record audio` (직접 녹음)** 방식으로 **참조 음성 샘플(`Voice sample`, 20~60초)** 과 **음성 동의서(`Consent audio`, 8~12초)** 를 등록합니다.
 3. **억양 및 발화 스타일 지시문(`Voice instruction`) 모드 선택 (4.1 & 4.2절 참고)**: **`Generate instructions`** (AI 자동 생성 — 기본값), **`No instructions`** (원본 그대로 복제), **`Add instructions`** (억양/톤 지시문 직접 입력) 중 하나를 선택합니다.
 예시는 **`Add instructions`** 진행합니다.
-  ![alt text](instruction_select.png)
+  ![alt text](./assets/instruction_select.png)
 4. **생성 완료(`Create`) 및 미리듣기(`▶`) 확인**: 프로젝트 내 `<projectId>-ces-voice-samples` 버킷에 오디오가 자동 저장되고, 3대 실시간 생체·보안 검증을 통과하면 커스텀 보이스 생성이 완료됩니다.
-  ![alt text](create_custom_voice_done.png)
+  ![alt text](./assets/create_custom_voice_done.png)
 
 ---
 
@@ -225,7 +225,7 @@ AI 모델이 화자의 성문 프로필을 가장 풍부하고 자연스럽게 �
 커스텀 보이스 생성을 마쳤다면, 에이전트가 대화 시 해당 커스텀 보이스로 말하도록 연결하고 통화 옵션을 다듬습니다.
 
 ### 5.1. 대상 언어에 생성한 Custom Voice 연결하기
-  ![alt text](language_setting.png)
+  ![alt text](./assets/language_setting.png)
 1. **Agent application settings (⚙️)** > **`Basic`** 탭 > **`Behavior`** 섹션의 **`Voice`** 요약 테이블에서 커스텀 보이스를 적용할 **언어 행(예: `Korean (ko-KR)`, `English (en-US)` 등)** 을 클릭합니다.
 2. 우측에 열리는 **Voice settings** 패널에서 상단 음성 유형 토글을 **`Built-in`** 에서 **`Custom`** 으로 전환합니다.
 3. **Custom voice** 드롭다운 메뉴를 열어 Step 4에서 생성한 커스텀 보이스(예: `brand-voice-01`)를 선택합니다.

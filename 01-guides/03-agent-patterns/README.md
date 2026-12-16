@@ -14,7 +14,7 @@ gecx-agent-patterns/
 ├── src/
 │   ├── record_intent_and_parameters.py        # [신규 Tool] LLM 기반 인텐트 및 파라미터 자동 추출 Tool
 │   └── api_tool_dynamic_merge_example.py      # [기존 Tool 확장] 백엔드 API 응답값 동적 병합(Merge) 예제
-└── images/
+└── assets/
     ├── Variables.png                          # GECX 콘솔 변수 생성 화면
     ├── Variables-console.png                  # 등록된 세션 변수 목록 화면
     └── tool-1.png                             # Python Tool 등록 화면
@@ -77,7 +77,7 @@ flowchart LR
 
 GECX에서는 단일 문자열을 담는 **`Text` (`STRING`)** 타입과 여러 하위 필드를 하나의 JSON 객체로 묶어 관리하는 **`Custom Schema` (`OBJECT`)** 타입을 모두 지원합니다. 실무에서는 두 타입의 장점을 결합하여 아래와 같이 역할을 분리하는 것이 가장 효과적입니다.
 
-![Variables](./images/Variables.png)
+![Variables](./assets/Variables.png)
 
 | 구분 | 변수 ①: `top_intent` (`Text`) | 변수 ②: `customer_inquiry` (`Custom Schema`) |
 | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ GECX에서는 단일 문자열을 담는 **`Text` (`STRING`)** 타입과 여러 
 
 에이전트 빌더 화면 우측 도구 모음에서 **`{}` (Variables)** 아이콘을 클릭한 뒤, **`+` (Add variable)** 버튼을 눌러 아래 2개 변수를 등록합니다.
 
-![Variables-console](./images/Variables-console.png)
+![Variables-console](./assets/Variables-console.png)
 
 1. **`top_intent`**
    * **Type**: `Text`
@@ -117,7 +117,7 @@ GECX에서는 단일 문자열을 담는 **`Text` (`STRING`)** 타입과 여러 
 
 CX Agent Studio의 **Tools > `+` (Create tool) > Python**에서 `record_intent_and_parameters` 도구를 생성하고 [`src/record_intent_and_parameters.py`](./src/record_intent_and_parameters.py)의 코드를 등록한 뒤, `Root agent`와 서브 에이전트(`billing_agent`)의 Tools 목록에 연결합니다.
 
-![tool-1.png](./images/tool-1.png)
+![tool-1.png](./assets/tool-1.png)
 
 #### 기술적 핵심 포인트 3가지
 1. **Docstring 기반 스키마 바인딩 (Prompt-in-Docstring)**:

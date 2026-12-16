@@ -53,7 +53,7 @@ CXAS 기본 **Data Store Tool**을 사용하여 Layout Parser 데이터스토어
 [CXAS Agent (Playbook)] ──▶ [최종 마크다운 텍스트 + 이미지 다이어그램 답변]
 ```
 
-![Architecture](images/image-1.png)
+![Architecture](./assets/image-1.png)
 
 ---
 
@@ -64,7 +64,7 @@ CXAS 기본 **Data Store Tool**을 사용하여 Layout Parser 데이터스토어
 ### Claude Code 실행 방법
 1. 터미널에서 이 프로젝트 폴더로 이동합니다.
    ```bash
-   cd gecx-ds-image-search
+   cd 03-samples/01-datastore-image-search
    ```
 2. Claude Code를 실행합니다.
    ```bash
