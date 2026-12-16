@@ -1,0 +1,35 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Node / React
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & Credentials
+.env
+.env.local
+*.pem
+*.key
+credentials.json
+token.json
+client_secret*.json
+drive_token.json
+
+# Logs & Test outputs
+*.log
+stress_test_report_*.json
+rca_report_*.json
+
+# OS
+.DS_Store
+Thumbs.db
+benchmark_results_*.json
+*.wav
+*.mp3

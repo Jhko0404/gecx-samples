@@ -1,0 +1,46 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*credentials*.json
+*service-account*.json
+client_secret*.json
+token.json
+
+# Private keys & certificates
+*.key
+*.pfx
+*.p12
+*.crt
+*.csr
+*.pem
+*.jks
+*.keystore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node.js / Frontend
+node_modules/
+dist/
+.vite/
+*.local
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE / Logs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
