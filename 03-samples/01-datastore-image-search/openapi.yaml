@@ -39,10 +39,10 @@ paths:
                       properties:
                         title:
                           type: string
-                          description: "직관적인 문서명 및 페이지 표시 (예: CHPI-5820L-Manual p.36)"
+                          description: "직관적인 문서명 및 페이지 표시 (예: MODEL-1000-Manual p.36)"
                         source:
                           type: string
-                          description: "출처 문서/매뉴얼 이름 (예: CHPI-5820L-Manual)"
+                          description: "출처 문서/매뉴얼 이름 (예: MODEL-1000-Manual)"
                         page:
                           type: string
                           description: "매뉴얼 원본 페이지 번호 (예: 36)"

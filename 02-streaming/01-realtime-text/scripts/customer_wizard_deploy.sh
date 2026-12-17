@@ -42,7 +42,7 @@ echo ""
 # 2단계: 고객사 환경 정보 대화형 수집
 # ------------------------------------------------------------------------------
 echo "[2/6] 고객사 GCP 환경 정보 수집"
-DEFAULT_PROJECT=$(gcloud config get-value project 2>/dev/null || echo "gemeni-workshop")
+DEFAULT_PROJECT=$(gcloud config get-value project 2>/dev/null || echo "your-gcp-project-id")
 
 read -p "1) GCP Project ID [기본값: $DEFAULT_PROJECT]: " INPUT_PROJECT
 PROJECT_ID="${INPUT_PROJECT:-$DEFAULT_PROJECT}"
@@ -53,11 +53,11 @@ GCP_LOCATION="${INPUT_LOCATION:-us}"
 read -p "3) Cloud Run 배포 Region [기본값: us-central1]: " INPUT_REGION
 SERVICE_REGION="${INPUT_REGION:-us-central1}"
 
-read -p "4) CX Agent Studio App ID [기본값: 8f0230a9-836f-4795-b57a-0f604540b614]: " INPUT_APP_ID
-APP_ID="${INPUT_APP_ID:-8f0230a9-836f-4795-b57a-0f604540b614}"
+read -p "4) CX Agent Studio App ID [기본값: your-cxas-app-id]: " INPUT_APP_ID
+APP_ID="${INPUT_APP_ID:-your-cxas-app-id}"
 
-read -p "5) Agent Deployment ID [기본값: 0b7d820b-375b-4333-b2ed-474eb0b070a9]: " INPUT_DEP_ID
-DEPLOYMENT_ID="${INPUT_DEP_ID:-0b7d820b-375b-4333-b2ed-474eb0b070a9}"
+read -p "5) Agent Deployment ID [기본값: your-deployment-id]: " INPUT_DEP_ID
+DEPLOYMENT_ID="${INPUT_DEP_ID:-your-deployment-id}"
 
 read -p "6) Agent 이름 [기본값: pre_routing_test_agent]: " INPUT_APP_NAME
 APP_NAME="${INPUT_APP_NAME:-pre_routing_test_agent}"

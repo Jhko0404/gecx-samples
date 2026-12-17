@@ -295,20 +295,20 @@ test_empty_and_corrupt_data_handling ... ok
 
 ## 📚 부록 (Appendix): 서로 다른 프로젝트 간(Cross-Project) 연동 참고자료
 
-GECX 앱과 데이터스토어가 있는 프로젝트(예: `gemeni-workshop`)와 Cloud Run 프록시 API가 배포된 프로젝트(예: `project-elevate-007`)가 **서로 다른 멀티 프로젝트 환경**에서 연동할 때의 IAM 설정 및 연동 레퍼런스입니다.
+GECX 앱과 데이터스토어가 있는 프로젝트(예: `your-gecx-project-id`)와 Cloud Run 프록시 API가 배포된 프로젝트(예: `your-proxy-project-id`)가 **서로 다른 멀티 프로젝트 환경**에서 연동할 때의 IAM 설정 및 연동 레퍼런스입니다.
 
 ### 1. 크로스 프로젝트 아키텍처
 ```plaintext
-[프로젝트 A: gemeni-workshop]
-  - CXAS 앱 (GECX 서비스 에이전트: service-329992103474@gcp-sa-ces...)
-  - Layout Parser 데이터스토어 ('layout-parser_1781649684122')
+[프로젝트 A: your-gecx-project-id]
+  - CXAS 앱 (GECX 서비스 에이전트: service-<PROJECT_A_NUMBER>@gcp-sa-ces...)
+  - Layout Parser 데이터스토어 ('your-datastore-id')
        │
        ▼ (1. OpenAPI 도구 호출)
-[프로젝트 B: project-elevate-007]
-  - Cloud Run 프록시 API (Cloud Run SA: 603418108879-compute...)
+[프로젝트 B: your-proxy-project-id]
+  - Cloud Run 프록시 API (Cloud Run SA: <PROJECT_B_NUMBER>-compute...)
        │
        ▼ (2. Discovery Engine Search API 조회)
-[프로젝트 A: gemeni-workshop] (검색 결과 반환)
+[프로젝트 A: your-gecx-project-id] (검색 결과 반환)
 ```
 
 ### 2. 크로스 프로젝트 IAM 권한 설정
@@ -338,8 +338,8 @@ gcloud run services add-iam-policy-binding [서비스이름] \
 ### 3. Cloud Run 환경변수 설정
 Cloud Run이 프로젝트 A의 데이터스토어를 조회할 수 있도록 `.env`의 `PROJECT_ID`를 **프로젝트 A ID**로 지정합니다:
 ```env
-PROJECT_ID=gemeni-workshop
-DATASTORE_ID=layout-parser_1781649684122
+PROJECT_ID=your-gecx-project-id
+DATASTORE_ID=your-datastore-id
 LOCATION=global
 ```
 

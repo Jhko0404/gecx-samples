@@ -6,15 +6,15 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # GCP Project & Location
-    GCP_PROJECT_ID: str = os.getenv("GCP_PROJECT_ID", "gemeni-workshop")
-    GCP_PROJECT_NUMBER: str = os.getenv("GCP_PROJECT_NUMBER", "329992103474")
+    GCP_PROJECT_ID: str = os.getenv("GCP_PROJECT_ID", "your-gcp-project-id")
+    GCP_PROJECT_NUMBER: str = os.getenv("GCP_PROJECT_NUMBER", "your-gcp-project-number")
     GCP_LOCATION: str = os.getenv("GCP_LOCATION", "us")
     SERVICE_REGION: str = os.getenv("SERVICE_REGION", "us-central1")
 
     # Primary Agent: Pre-routing Test Agent
-    DEFAULT_APP_ID: str = os.getenv("DEFAULT_APP_ID", "8f0230a9-836f-4795-b57a-0f604540b614")
+    DEFAULT_APP_ID: str = os.getenv("DEFAULT_APP_ID", "your-cxas-app-id")
     DEFAULT_APP_NAME: str = os.getenv("DEFAULT_APP_NAME", "pre_routing_test_agent")
-    DEFAULT_DEPLOYMENT_ID: str = os.getenv("DEFAULT_DEPLOYMENT_ID", "0b7d820b-375b-4333-b2ed-474eb0b070a9")
+    DEFAULT_DEPLOYMENT_ID: str = os.getenv("DEFAULT_DEPLOYMENT_ID", "your-deployment-id")
 
     # Server & Security
     HOST: str = os.getenv("HOST", "0.0.0.0")

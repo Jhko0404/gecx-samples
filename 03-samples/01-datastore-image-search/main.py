@@ -164,7 +164,7 @@ def find_and_sign_pdf(bucket_name: str, source: str, raw_uri: str, creds=None, d
         if not cached_pdfs:
             return ""
 
-        # 3. source 또는 raw_uri에서 모델명 추출 (예: CHPI-5820L)
+        # 3. source 또는 raw_uri에서 모델명 추출 (예: MODEL-1000)
         target_str = f"{source} {raw_uri}"
         model_match = re.search(r"[A-Za-z]+-[0-9A-Za-z]+", target_str)
         model_name = model_match.group(0).lower() if model_match else ""
@@ -201,9 +201,9 @@ def find_and_sign_pdf(bucket_name: str, source: str, raw_uri: str, creds=None, d
 def parse_source_and_page(struct_data: dict, doc_id: str):
     """
     Discovery Engine 메타데이터에서 직관적인 문서명(source)과 실제 페이지 번호(page)를 추출.
-    - source: 문서명 (예: CHPI-5820L-Manual)
+    - source: 문서명 (예: MODEL-1000-Manual)
     - page: 페이지 번호 (예: 37)
-    - title: 화면 표시용 종합 타이틀 (예: CHPI-5820L-Manual (p.37))
+    - title: 화면 표시용 종합 타이틀 (예: MODEL-1000-Manual (p.37))
     """
     raw_uri = struct_data.get("link", "")
     title_field = struct_data.get("title", "")
@@ -262,9 +262,9 @@ def transform_discovery_engine_response(search_results: dict) -> dict:
       2) snippets[].snippet (일반 텍스트 폴백)
       3) annotationContent[] (이미지 텍스트 인덱스 폴백)
     - 출처 및 링크:
-      - source: 문서명 (예: CHPI-5820L-Manual)
+      - source: 문서명 (예: MODEL-1000-Manual)
       - page: 페이지 번호 (예: 37)
-      - title: 직관적인 출처 타이틀 (예: CHPI-5820L-Manual (p.37))
+      - title: 직관적인 출처 타이틀 (예: MODEL-1000-Manual (p.37))
       - uri: 다이어그램 이미지 V4 Signed URL
       - pdf_uri: 원본 매뉴얼 PDF V4 Signed URL
     """

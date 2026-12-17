@@ -4,7 +4,7 @@
 
 * **테스트 대상**: `04.gecx-text-streaming` (GECX Real-Time Text Streaming & Cockpit Console)
 * **타겟 환경**: Google Cloud Run (`gecx-text-streaming-bff`) & Google Cloud CES (`gemini-3.7-flash`)
-* **타겟 에이전트**: `pre_routing_test_agent` (`8f0230a9-836f-4795-b57a-0f604540b614`)
+* **타겟 에이전트**: `pre_routing_test_agent` (`your-cxas-app-id`)
 * **배포 리비전**: `gecx-text-streaming-bff-00007-5wq`
 * **테스트 일시**: 2026-08-25
 * **테스트 결과 요약**: **20개 테스트 케이스 실행 ➡️ 20개 전체 통과 (Pass Rate: 100%)**
@@ -53,7 +53,7 @@ pie title 20 Test Cases Verification (100% Pass)
 ```text
 === Live Cloud Run SSE Stream Response ===
 event: start
-data: {"session_id": "sess_3fb167eb8f84", "app_id": "8f0230a9-836f-4795-b57a-0f604540b614", "timestamp": 1787650267.9723642}
+data: {"session_id": "sess_3fb167eb8f84", "app_id": "your-cxas-app-id", "timestamp": 1787650267.9723642}
 
 event: updated_variables
 data: {"customer_profile": {"CustomerName": "홍길동", "CustomerNo": "12345", "ProductCategories": ["의류", "뷰티"], "OrderNos": ["010001", "010002"]}, "customer": {"CustomerNo": "CUST-99001", "ProductCategories": ["Water Purifier", "Air Purifier"], "OrderNos": ["ORD-2026-001", "ORD-2026-002", "ORD-2026-003", "ORD-2026-004"], "CustomerName": "홍길동"}}

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-PROJECT_ID="${1:-gemeni-workshop}"
+PROJECT_ID="${1:-your-gcp-project-id}"
 SERVICE_NAME="gecx-text-streaming-bff"
 REGION="us-central1"
 SA_EMAIL="gecx-bff-sa@${PROJECT_ID}.iam.gserviceaccount.com"
